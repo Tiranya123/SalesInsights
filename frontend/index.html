@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Insights Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo">S</div>
+            <div>
+                <h2>Sales<span>Insights</span></h2>
+                <p>Business Analytics Platform</p>
+            </div>
+        </div>
+        <div class="status">
+            <span class="status-dot"></span> Analytics Ready
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">SALES PERFORMANCE OVERVIEW</p>
+                <h1>Turn Your Data Into <span>Insights.</span></h1>
+                <p>Upload your sales data and discover meaningful business insights.</p>
+            </div>
+        </section>
+
+        <section class="upload-section">
+            <div class="section-heading">
+                <h2>Upload Your Sales Data</h2>
+                <p>Choose a CSV file to start analysing your business performance.</p>
+            </div>
+
+            <div class="upload-box">
+                <div class="upload-icon">↑</div>
+                <h3>Upload CSV File</h3>
+                <p>Select your sales dataset from your computer.</p>
+
+                <input type="file" id="csvFile" accept=".csv" multiple>
+                <label for="csvFile" class="upload-btn">Choose CSV File</label>
+
+                <p id="fileName" class="file-name">No file selected</p>
+                <button id="analyzeBtn" class="analyze-btn">Analyse Sales Data</button>
+                <p id="message"></p>
+            </div>
+        </section>
+
+        <section id="dashboard" class="dashboard hidden">
+
+            <div class="section-heading">
+                <h2>Business Overview</h2>
+                <p>Your sales performance at a glance.</p>
+            </div>
+<div class="filter-section">
+    <h3>Filter Sales by Date</h3>
+
+    <div class="filter-controls">
+        <div>
+            <label for="startDate">Start Date</label>
+            <input type="date" id="startDate">
+        </div>
+
+        <div>
+            <label for="endDate">End Date</label>
+            <input type="date" id="endDate">
+        </div>
+
+        <button id="filterBtn">Apply Filter</button>
+        <button id="resetFilterBtn">Reset</button>
+    </div>
+</div>
+            <div class="stats-grid">
+                <div class="stat-card purple">
+                    <p>Total Revenue</p>
+                    <h2 id="revenue">0</h2>
+                    <span>Overall sales income</span>
+                </div>
+
+                <div class="stat-card blue">
+                    <p>Total Orders</p>
+                    <h2 id="orders">0</h2>
+                    <span>Number of transactions</span>
+                </div>
+
+                <div class="stat-card teal">
+                    <p>Units Sold</p>
+                    <h2 id="quantity">0</h2>
+                    <span>Total products sold</span>
+                </div>
+
+                <div class="stat-card orange">
+                    <p>Average Sales</p>
+                    <h2 id="average">0</h2>
+                    <span>Average order value</span>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Monthly Sales Trend</h3>
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Top 5 Products</h3>
+                    <canvas id="productChart"></canvas>
+                </div>
+
+                <div class="chart-card city-card">
+                    <h3>City-wise Sales</h3>
+                    <canvas id="cityChart"></canvas>
+                </div>
+                <section class="comparison-section">
+    <h2>Sales Performance Overview</h2>
+    <p>Compare your sales performance across different business categories.</p>
+
+    <div class="comparison-grid">
+        <div class="comparison-card">
+            <h3>Top Performing Product</h3>
+            <h2 id="bestProduct">-</h2>
+        </div>
+
+        <div class="comparison-card">
+            <h3>Highest Revenue City</h3>
+            <h2 id="bestCity">-</h2>
+        </div>
+
+        <div class="comparison-card">
+            <h3>Best Sales Month</h3>
+            <h2 id="bestMonth">-</h2>
+        </div>
+    </div>
+</section>
+            </div>
+
+<div class="cleaning-section">
+    <div class="section-heading">
+        <h2>Data Cleaning Summary</h2>
+        <p>Understand the quality of your uploaded dataset.</p>
+    </div>
+<button id="downloadCleanedBtn" class="download-btn" disabled>
+    ↓ Download Cleaned CSV
+</button>
+<div class="insights-section">
+    <div class="section-heading">
+        <h2>Business Insights</h2>
+        <p>Automatically generated observations from your sales data.</p>
+    </div>
+
+    <div id="insightsContainer" class="insights-grid">
+    </div>
+</div>
+
+    <div class="cleaning-grid">
+        <div class="cleaning-card">
+            <span>Original Records</span>
+            <h2 id="originalRows">0</h2>
+        </div>
+
+        <div class="cleaning-card">
+            <span>Missing Values</span>
+            <h2 id="missingValues">0</h2>
+        </div>
+
+        <div class="cleaning-card">
+            <span>Duplicate Records</span>
+            <h2 id="duplicateRows">0</h2>
+        </div>
+
+        <div class="cleaning-card">
+            <span>Cleaned Records</span>
+            <h2 id="cleanedRows">0</h2>
+        </div>
+    </div>
+</div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Sales Insights Dashboard | Python · Flask · Pandas · NumPy</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
